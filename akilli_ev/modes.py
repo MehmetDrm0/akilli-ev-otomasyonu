@@ -55,7 +55,7 @@ class AwayMode(ModeState):                  # ConcreteState
         hub.set_temperature(17)             # tasarruf
 
     def on_motion(self, hub, room):
-        hub.log(f"ALARM! Evde yokken {room} odasında hareket")
+        hub.log(f"ALARM! Evde yokken {room} odasında hareket", level="ALARM")
         for r in hub.rooms():
             hub.set_light(r, 100)           # caydırıcı
 

@@ -11,6 +11,7 @@ Tüm arayüzler `abc.ABC` ile açıkça tanımlanmıştır. Dile gömülü karş
 | 5 | Command | Davranışsal | `akilli_ev/commands.py` |
 | 6 | Mediator | Davranışsal | `akilli_ev/mediator.py` |
 | 7 | State | Davranışsal | `akilli_ev/modes.py` |
+| 8 | Singleton | Yaratımsal | `akilli_ev/event_log.py` |
 
 ## 1. Adapter
 
@@ -146,6 +147,20 @@ stateDiagram-v2
 ```
 
 Test: `tests/test_mediator_and_modes.py`
+
+## 8. Singleton
+
+**Problem:** Hub, komut yöneticisi ve sahneler olayları kaydeder (komutlar, mod değişimleri, alarmlar). Her biri kendi günlüğünü tutsaydı geçmiş parçalanır, zaman sırası bozulur, "alarm geçmişi" tek yerden sorgulanamazdı.
+**Çözüm:** `EventLog` sınıfı tek örnek garantisini kendisi verir: `EventLog.instance()` ya da `EventLog()` her zaman aynı nesneyi döndürür. İlk oluşturma çift denetimli kilitleme ile eşzamanlı erişime karşı güvenlidir; kayıt ekleme ve okuma da kilit altındadır.
+**Benzerlerinden farkı:** Global değişken tek örnek garantisi vermez ve tembel oluşturma sunmaz. Modül düzeyinde nesne (Python'da yaygın) tek örneği sağlar ama sınıfın başka örneğinin oluşturulmasını engellemez. Borg/Monostate ise çok sayıda nesneyi aynı durumu paylaştırır, tek nesne değildir. Bağımlılık enjeksiyonuyla paylaşılan nesnede tek örnek kuralı sınıfta değil, nesnenin oluşturulduğu yerdedir.
+**Bedeli:** Gizli bağımlılık oluşturur ve testler arasında durum taşır; bu yüzden testler her başlangıçta `clear()` çağırır. `entries()` kayıtların kopyasını döndürür ve `Event` değiştirilemez olduğu için iç durum dışarıdan bozulamaz.
+
+| Rol | Sınıf |
+|---|---|
+| Singleton | `EventLog` |
+| Kullananlar | `HomeHub.log`, `CommandInvoker`, `SmartHomeFacade.event_history` |
+
+Test: `tests/test_event_log.py`
 
 ## Bilinen sınırlar (dürüst notlar)
 

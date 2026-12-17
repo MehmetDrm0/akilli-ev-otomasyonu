@@ -23,6 +23,7 @@ Farklı üreticilerin (Luma/Zigbee, Nova/Wi-Fi) ışık ve termostat cihazların
 | Command | Davranışsal | [`akilli_ev/commands.py`](akilli_ev/commands.py) | Geri alma ve sahne (makro) |
 | Mediator | Davranışsal | [`akilli_ev/mediator.py`](akilli_ev/mediator.py) | Sensörler ve cihazlar birbirini tanımaz |
 | State | Davranışsal | [`akilli_ev/modes.py`](akilli_ev/modes.py) | Evde/Gece/Uzakta modlarına göre farklı tepki |
+| Singleton | Yaratımsal | [`akilli_ev/event_log.py`](akilli_ev/event_log.py) | Tek, ortak olay günlüğü ve alarm geçmişi |
 
 Her kalıbın rolleri, gerekçesi ve hangi sınıfın hangi rolü üstlendiği: **[docs/TASARIM_KALIPLARI.md](docs/TASARIM_KALIPLARI.md)**
 
@@ -54,10 +55,11 @@ akilli_ev/          uygulama paketi (her kalıp ayrı modülde)
   decorators.py     Decorator
   commands.py       Command
   modes.py          State
+  event_log.py      Singleton
   mediator.py       Mediator
   facade.py         Facade
   __main__.py       demo (python -m akilli_ev)
-tests/              birim ve uçtan uca testler (58 test)
+tests/              birim ve uçtan uca testler (74 test)
 examples/           Decorator için ek örnekler ve kötü tasarım karşılaştırmaları
 docs/               kurulum, test ve tasarım dokümanları
 ```

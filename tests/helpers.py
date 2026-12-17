@@ -3,13 +3,14 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from akilli_ev import Light, LumaBridge, NovaCloud, Thermostat
+from akilli_ev import EventLog, Light, LumaBridge, NovaCloud, Thermostat
 
 
 class QuietTestCase(unittest.TestCase):
     """print çıktısını yakalar: testler sessiz çalışır, çıktı self.output ile denetlenebilir."""
 
     def setUp(self):
+        EventLog.instance().clear()          # Singleton testler arasında durum taşımasın
         self._buf = io.StringIO()
         ctx = redirect_stdout(self._buf)
         ctx.__enter__()

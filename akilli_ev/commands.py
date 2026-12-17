@@ -2,6 +2,7 @@
 from abc import ABC, abstractmethod
 
 from .devices import Light, Thermostat
+from .event_log import EventLog
 
 
 # =====================================================================
@@ -77,6 +78,7 @@ class CommandInvoker:                       # Invoker
         print(f"  [Komut] {cmd.describe()}")
         cmd.execute()
         self._history.append(cmd)
+        EventLog.instance().record("Komut", cmd.describe())
 
     def undo(self) -> None:
         if not self._history:
@@ -84,3 +86,4 @@ class CommandInvoker:                       # Invoker
         cmd = self._history.pop()
         print(f"  [Geri Al] {cmd.describe()}")
         cmd.undo()
+        EventLog.instance().record("Komut", f"Geri alındı: {cmd.describe()}")

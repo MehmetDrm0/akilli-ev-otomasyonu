@@ -1,6 +1,6 @@
 """Demo: python -m akilli_ev"""
-from akilli_ev import (BrightnessLimitedLight, LoggedLight, LumaFactory, NovaFactory,
-                       RetryLight, SmartHomeFacade)
+from akilli_ev import (BrightnessLimitedLight, EventLog, LoggedLight, LumaFactory,
+                       NovaFactory, RetryLight, SmartHomeFacade)
 
 
 # =====================================================================
@@ -53,3 +53,11 @@ if __name__ == "__main__":
         BrightnessLimitedLight(NovaFactory().create_thermostat("x"))
     except TypeError as e:
         print("  Hata:", e)
+
+    print("--- Olay günlüğü (Singleton): tek kayıt, her yerden aynı nesne")
+    log = EventLog.instance()
+    print("  Aynı nesne mi:", log is EventLog.instance(), log is EventLog())
+    print("  Alarm geçmişi:")
+    for event in home.event_history("ALARM"):
+        print("   ", event)
+    print("  Toplam kayıt:", len(log.entries()))

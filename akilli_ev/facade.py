@@ -1,6 +1,7 @@
 """FACADE (Yapısal): istemci için tek ve basit giriş noktası."""
 from .commands import (Command, CommandInvoker, MacroCommand,
                        SetBrightnessCommand, SetTemperatureCommand)
+from .event_log import EventLog
 from .factories import DeviceFactory
 from .mediator import HomeHub, MotionSensor, TemperatureSensor
 
@@ -35,6 +36,7 @@ class SmartHomeFacade:                      # Facade
     def brightness(self, room: str) -> int: return self._hub.light(room).get_brightness()
     def target_temperature(self) -> float: return self._hub.thermostat.get_target()
     def mode_name(self) -> str: return self._hub.modes.current_name
+    def event_history(self, level: str = None) -> list: return EventLog.instance().entries(level)
     def run_scene(self, name: str):
         if name not in self._scenes:
             raise ValueError(f"Bilinmeyen sahne: {name}")

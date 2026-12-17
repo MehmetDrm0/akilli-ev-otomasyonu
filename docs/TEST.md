@@ -8,7 +8,7 @@ Proje kökünde:
 python -m unittest discover -s tests -t . -v
 ```
 
-Beklenen sonuç: `Ran 58 tests ... OK`
+Beklenen sonuç: `Ran 74 tests ... OK`
 
 Tek bir dosya veya test:
 
@@ -26,7 +26,7 @@ Kapsam ölçümü (isteğe bağlı): `pip install coverage`, ardından `coverage
 - `print` çıktısı yakalanır (`QuietTestCase`): testler sessiz çalışır, günlük ve alarm mesajları ayrıca denetlenir.
 - Her kalıbın kendi test dosyası vardır; testler kalıbın **neden var olduğunu** da doğrular (ör. aynı sahne iki kez çalıştırılıp geri alınabilir, yeni dekoratör mevcut sınıfları değiştirmeden eklenir).
 
-## Test kapsamı (58 test)
+## Test kapsamı (74 test)
 
 | Dosya | Kalıp | Test sayısı | Neyi doğrular |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Kapsam ölçümü (isteğe bağlı): `pip install coverage`, ardından `coverage
 | `tests/test_decorators.py` | Decorator | 13 | Sınır, yeniden deneme (başarı/tükenme), günlük, zincir ve `describe()`, **sıranın etkisi**, uygunsuz sarmalamanın engellenmesi, yeni dekoratörün mevcut koda dokunmadan eklenmesi |
 | `tests/test_commands.py` | Command | 6 | Çalıştır/geri al, makroyu ters sırada geri alma, boş geçmişte geri alma hatası |
 | `tests/test_mediator_and_modes.py` | Mediator + State | 15 | Olay yönlendirme, bilinmeyen olay/mod hatası, Evde/Gece/Uzakta modlarının farklı tepkileri, moda giriş davranışı, alarm |
+| `tests/test_event_log.py` | Singleton | 16 | Tek örnek garantisi (normal ve eşzamanlı ilk erişim), kayıt/süzgeç/kopya/temizleme, 8 iş parçacığıyla kayıp olmadığı, değiştirilemez olay, komut/geri alma/mod/alarm kayıtlarının sisteme entegrasyonu |
 | `tests/test_facade.py` | Facade (uçtan uca) | 10 | Sahneler, geri alma, aynı sahneyi iki kez çalıştırıp geri alma, mod geçişi, çalışma anında dekoratör ekleme |
 
 ## El ile test senaryosu

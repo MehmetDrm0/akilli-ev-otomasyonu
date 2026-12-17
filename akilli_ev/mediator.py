@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 
 from .commands import CommandInvoker, SetBrightnessCommand, SetTemperatureCommand
 from .devices import Light, Thermostat
+from .event_log import EventLog
 from .modes import ModeManager
 
 
@@ -63,7 +64,9 @@ class HomeHub(Mediator):                    # ConcreteMediator
     def set_temperature(self, celsius: float):
         self._invoker.run(SetTemperatureCommand(self._thermostat, celsius))
 
-    def log(self, msg: str): print(f"  [Hub] {msg}")
+    def log(self, msg: str, level: str = "INFO"):
+        print(f"  [Hub] {msg}")
+        EventLog.instance().record("Hub", msg, level)
 
     # Mediator arayüzü
     def notify(self, sender, event, data):
