@@ -12,6 +12,7 @@ Tüm arayüzler `abc.ABC` ile açıkça tanımlanmıştır. Dile gömülü karş
 | 6 | Mediator | Davranışsal | `akilli_ev/mediator.py` |
 | 7 | State | Davranışsal | `akilli_ev/modes.py` |
 | 8 | Singleton | Yaratımsal | `akilli_ev/event_log.py` |
+| 9 | Factory Method | Yaratımsal | `akilli_ev/scenes.py` |
 
 ## 1. Adapter
 
@@ -162,8 +163,23 @@ Test: `tests/test_mediator_and_modes.py`
 
 Test: `tests/test_event_log.py`
 
+## 9. Factory Method
+
+**Problem:** Sahneler `SmartHomeFacade` içinde birer metottu; her yeni sahne Facade'ı değiştirmeyi gerektiriyordu ve Facade sahne ayrıntılarıyla şişiyordu.
+**Çözüm:** `SceneCreator.create_scene()` fabrika metodunu alt sınıflara bırakır; her somut yaratıcı kendi komut dizisini (`MacroCommand`) üretir. Ortak akış (günlüğe yaz, çalıştır) `activate()` içindedir. Her etkinleştirmede **yeni** komut nesnesi üretildiği için aynı sahne iki kez çalıştırılıp geri alınabilir. Facade yalnızca `SceneCreator` arayüzünü bilir; yeni sahne `register_scene` ile eklenir.
+**Benzerlerinden farkı:** Abstract Factory (projede `DeviceFactory`) birbiriyle ilişkili ürün ailesini (ışık + termostat) kompozisyonla üretir; Factory Method tek ürünü kalıtımla, alt sınıf seçerek üretir. Simple/static factory if/else ya da sözlükle tek sınıfta üretir, yeni ürün mevcut kodu değiştirir. Builder karmaşık bir nesneyi adım adım kurar. Prototype var olan nesneyi kopyalar. Template Method'a yapı olarak benzer (`activate` iskeleti sabitler), ancak odağı nesne oluşturma olduğu için Factory Method'dur.
+
+| Rol | Sınıf |
+|---|---|
+| Creator | `SceneCreator` |
+| ConcreteCreator | `FilmSceneCreator`, `SleepSceneCreator`, `MorningSceneCreator` |
+| Product | `Command` (üretilen `MacroCommand`) |
+
+Yeni sahne örneği: `examples/yeni_sahne_ornegi.py`. Test: `tests/test_scenes.py`
+
 ## Bilinen sınırlar (dürüst notlar)
 
-- `ModeManager` içindeki mod sözlüğü ve `SmartHomeFacade` içindeki sahne sözlüğü, yeni mod/sahne eklendiğinde bir satır güncellemesi ister; bu iki yerde Açık-Kapalı Prensibi tam sağlanmaz.
+- `ModeManager` içindeki mod sözlüğü, yeni mod eklendiğinde bir satır güncellemesi ister; bu yerde Açık-Kapalı Prensibi tam sağlanmaz. Sahneler için bu sınır Factory Method ve `register_scene` ile giderilmiştir.
+- `EventLog` Singleton olduğu için gizli bir global bağımlılıktır; testler her başlangıçta `clear()` çağırarak bunu yönetir.
 - Adapter'lar cihazın son bilinen durumunu kendi içinde tutar; cihaz dışarıdan değiştirilirse bu değer eskiyebilir.
 - Dekoratörlü nesne somut adaptör tipinin örneği değildir; tipe bakan kod bozulur.

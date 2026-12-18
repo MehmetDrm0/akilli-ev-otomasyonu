@@ -9,4 +9,5 @@ from .commands import (Command, SetBrightnessCommand, SetTemperatureCommand,
                        MacroCommand, CommandInvoker)
 from .modes import ModeState, AtHomeMode, NightMode, AwayMode, ModeManager
 from .mediator import Mediator, Sensor, MotionSensor, TemperatureSensor, HomeHub
+from .scenes import SceneCreator, FilmSceneCreator, SleepSceneCreator, MorningSceneCreator
 from .facade import SmartHomeFacade

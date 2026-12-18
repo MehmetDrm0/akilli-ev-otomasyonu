@@ -24,6 +24,7 @@ Farklı üreticilerin (Luma/Zigbee, Nova/Wi-Fi) ışık ve termostat cihazların
 | Mediator | Davranışsal | [`akilli_ev/mediator.py`](akilli_ev/mediator.py) | Sensörler ve cihazlar birbirini tanımaz |
 | State | Davranışsal | [`akilli_ev/modes.py`](akilli_ev/modes.py) | Evde/Gece/Uzakta modlarına göre farklı tepki |
 | Singleton | Yaratımsal | [`akilli_ev/event_log.py`](akilli_ev/event_log.py) | Tek, ortak olay günlüğü ve alarm geçmişi |
+| Factory Method | Yaratımsal | [`akilli_ev/scenes.py`](akilli_ev/scenes.py) | Her sahne kendi yaratıcı sınıfıyla üretilir; yeni sahne Facade'ı değiştirmez |
 
 Her kalıbın rolleri, gerekçesi ve hangi sınıfın hangi rolü üstlendiği: **[docs/TASARIM_KALIPLARI.md](docs/TASARIM_KALIPLARI.md)**
 
@@ -44,6 +45,7 @@ Windows'ta `python` çalışmazsa `py`, macOS/Linux'ta `python3` kullanın. Ayr�
 - [Test dokümanı](docs/TEST.md)
 - [Tasarım kalıpları ve rol eşlemesi](docs/TASARIM_KALIPLARI.md)
 - [Decorator soruları ve cevapları](docs/DECORATOR_SORULARI.md)
+- [Genişletme: Singleton ve Factory Method](docs/GENISLETME.md)
 
 ## Klasör yapısı
 
@@ -56,10 +58,11 @@ akilli_ev/          uygulama paketi (her kalıp ayrı modülde)
   commands.py       Command
   modes.py          State
   event_log.py      Singleton
+  scenes.py         Factory Method
   mediator.py       Mediator
   facade.py         Facade
   __main__.py       demo (python -m akilli_ev)
-tests/              birim ve uçtan uca testler (74 test)
+tests/              birim ve uçtan uca testler (84 test)
 examples/           Decorator için ek örnekler ve kötü tasarım karşılaştırmaları
 docs/               kurulum, test ve tasarım dokümanları
 ```

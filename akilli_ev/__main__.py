@@ -61,3 +61,8 @@ if __name__ == "__main__":
     for event in home.event_history("ALARM"):
         print("   ", event)
     print("  Toplam kayıt:", len(log.entries()))
+
+    print("--- Sahne yaratıcıları (Factory Method): yeni 'sabah' sahnesi")
+    print("  Kayıtlı sahneler:", home.scene_names())
+    home.set_mode("evde")
+    home.run_scene("sabah")
